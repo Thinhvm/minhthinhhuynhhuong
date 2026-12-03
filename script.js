@@ -3,7 +3,7 @@
    ========================================================= */
 document.documentElement.classList.add('js');
 
-const WEDDING_TIME = new Date('2026-12-12T10:30:00+07:00');
+const WEDDING_TIME = new Date('2027-01-06T09:00:00+07:00');
 const ALBUM = [
     'image/ANH BAN (4)_1.webp',
     'image/DOJ_5889_1.webp',
@@ -160,20 +160,20 @@ function startPetals() {
 }
 
 /* =========================================================
-   LỊCH THÁNG 12/2026 & ĐẾM NGƯỢC
+   LỊCH THÁNG 01/2027 & ĐẾM NGƯỢC
    ========================================================= */
 function renderCalendar() {
     const box = $('#calendarDays');
     if (!box) return;
-    // 01/12/2026 là thứ Ba; âm lịch: 01/12 = 23/10, 09/12 = 01/11
-    const firstWeekday = 1; // số ô trống trước ngày 1 (bắt đầu từ thứ Hai)
+    // 01/01/2027 là thứ Sáu; âm lịch: 01/01 = 24/11, 06/01 = 29/11, 08/01 = 01/12
+    const firstWeekday = 4; // số ô trống trước ngày 1 (bắt đầu từ thứ Hai)
     let html = '<span></span>'.repeat(firstWeekday);
     for (let d = 1; d <= 31; d++) {
-        const lunar = d < 9 ? (d === 1 ? '23/10' : String(22 + d)) : (d === 9 ? '1/11' : String(d - 8));
+        const lunar = d <= 7 ? `${23 + d}/11` : `${d - 7}/12`;
         const col = (firstWeekday + d - 1) % 7;
-        const cls = ['cal-day', col === 6 ? 'is-sun' : '', d === 12 ? 'is-wedding' : ''].join(' ').trim();
-        const label = d === 12 ? ' aria-label="Ngày cưới 12 tháng 12, nhằm 4 tháng 11 âm lịch"' : '';
-        html += `<span class="${cls}" role="listitem"${label}>${d}<small>${d === 12 ? '4/11' : lunar}</small></span>`;
+        const cls = ['cal-day', col === 6 ? 'is-sun' : '', d === 6 ? 'is-wedding' : ''].join(' ').trim();
+        const label = d === 6 ? ' aria-label="Ngày cưới 06 tháng 01 năm 2027, nhằm 29 tháng 11 âm lịch"' : '';
+        html += `<span class="${cls}" role="listitem"${label}>${d}<small>${d === 6 ? '29/11' : lunar}</small></span>`;
     }
     box.innerHTML = html;
 }
