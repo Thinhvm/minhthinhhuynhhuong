@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#c3d0bf">
+    <link rel="icon"
+        href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22%3E%3Crect width=%2232%22 height=%2232%22 rx=%229%22 fill=%22%23fbf8f1%22/%3E%3Cpath d=%22M16 26C2 17 3 6 10 6c3 0 5 2 6 4 1-2 3-4 6-4 7 0 8 11-6 20Z%22 fill=%22none%22 stroke=%22%234d6b57%22 stroke-width=%221.8%22/%3E%3C/svg%3E">
+
+    <title>Minh Thịnh & Huỳnh Hương</title>
+    <meta name="description"
+        content="Chúng mình sắp về chung một nhà! Sự hiện diện của quý khách là niềm vinh dự cho gia đình!" />
+
+    <!-- Open Graph / Facebook / Zalo -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://thinhvm.github.io/minhthinhhuynhhuong/" />
+    <meta property="og:title" content="Minh Thịnh & Huỳnh Hương" />
+    <meta property="og:description" content="Chúng mình sắp về chung một nhà! Rất hân hạnh được đón tiếp quý khách." />
+    <meta property="og:image" content="https://thinhvm.github.io/minhthinhhuynhhuong/image/DOJ_7215_1.jpg" />
+    <meta property="og:image:secure_url" content="https://thinhvm.github.io/minhthinhhuynhhuong/image/DOJ_7215_1.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Minh Thịnh & Huỳnh Hương" />
+    <meta name="twitter:description" content="Chúng mình sắp về chung một nhà! Rất hân hạnh được đón tiếp quý khách." />
+    <meta name="twitter:image" content="https://thinhvm.github.io/minhthinhhuynhhuong/image/DOJ_7215_1.jpg" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Great+Vibes&family=Be+Vietnam+Pro:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="preload" as="image" href="image/DOJ_6644_1.webp">
+    <link rel="stylesheet" href="./style.css?v=20261114">
+
+    <!-- Firebase (lưu bút) -->
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js" defer></script>
+    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js" defer></script>
+    <script src="./script.js?v=20261114" defer></script>
+</head>
+
+<body class="is-locked">
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <symbol id="branch" viewBox="0 0 120 40">
+                <path d="M4 20 C34 20 60 19 116 20" fill="none" stroke="currentColor" stroke-width="1"
+                    stroke-linecap="round" />
+                <g fill="currentColor">
+                    <path d="M22 20c2-7 8-10 13-9-2 6-7 9-13 9z" opacity=".85" />
+                    <path d="M22 20c2 7 8 10 13 9-2-6-7-9-13-9z" opacity=".6" />
+                    <path d="M44 20c2-7 8-10 13-9-2 6-7 9-13 9z" opacity=".85" />
+                    <path d="M44 20c2 7 8 10 13 9-2-6-7-9-13-9z" opacity=".6" />
+                    <path d="M98 20c-2-7-8-10-13-9 2 6 7 9 13 9z" opacity=".85" />
+                    <path d="M98 20c-2 7-8 10-13 9 2-6 7-9 13-9z" opacity=".6" />
+                    <path d="M76 20c-2-7-8-10-13-9 2 6 7 9 13 9z" opacity=".85" />
+                    <path d="M76 20c-2 7-8 10-13 9 2-6 7-9 13-9z" opacity=".6" />
+                    <circle cx="60" cy="20" r="3.2" />
+                </g>
+            </symbol>
+            <symbol id="sprig" viewBox="0 0 80 120">
+                <path d="M40 118 C38 80 30 50 12 6" fill="none" stroke="currentColor" stroke-width="1.2"
+                    stroke-linecap="round" />
+                <g fill="currentColor">
+                    <path d="M36 96c-10-2-16-10-15-18 9 2 14 9 15 18z" opacity=".7" />
+                    <path d="M37 92c9-5 18-3 22 3-8 5-16 4-22-3z" opacity=".5" />
+                    <path d="M31 70c-10-3-15-11-13-19 9 3 13 10 13 19z" opacity=".7" />
+                    <path d="M32 66c9-6 18-4 22 2-8 6-16 5-22-2z" opacity=".5" />
+                    <path d="M24 46c-9-4-13-12-10-20 8 4 11 11 10 20z" opacity=".7" />
+                    <path d="M25 42c9-6 17-5 21 1-8 6-15 5-21-1z" opacity=".5" />
+                    <path d="M16 24c-6-4-8-11-5-16 6 3 8 9 5 16z" opacity=".7" />
+                </g>
+            </symbol>
+            <symbol id="heart" viewBox="0 0 32 32">
+                <path d="M16 28C2 18 1 9 6 5c4-3 8-1 10 3 2-4 6-6 10-3 5 4 4 13-10 23Z" />
+            </symbol>
+            <radialGradient id="sealGrad" cx="35%" cy="25%" r="80%">
+                <stop offset="0%" stop-color="#86a48b" />
+                <stop offset="55%" stop-color="#4d6b57" />
+                <stop offset="100%" stop-color="#2a4033" />
+            </radialGradient>
+        </defs>
+    </svg>
+
+    <!-- ============ NHẠC ============ -->
+    <audio id="bgMusic" loop preload="metadata" playsinline>
+        <source src="music/Ngày Đầu Tiên.mp3" type="audio/mpeg">
+    </audio>
+    <button id="musicBtn" class="fab fab-music" type="button" aria-label="Bật nhạc" aria-pressed="false" hidden>
+        <span class="music-disc" aria-hidden="true"><i class="fa-solid fa-music"></i></span>
+    </button>
+
+    <!-- ============ BÌA THIỆP ============ -->
+    <div id="cover" class="cover" role="dialog" aria-modal="true" aria-label="Bìa thiệp cưới">
+        <svg class="cover-sprig cover-sprig--tl" aria-hidden="true">
+            <use href="#sprig" />
+        </svg>
+        <svg class="cover-sprig cover-sprig--br" aria-hidden="true">
+            <use href="#sprig" />
+        </svg>
+
+        <div class="cover-head">
+            <p class="eyebrow">Thiệp mời cưới</p>
+            <h1 class="cover-names">Minh Thịnh <em>&amp;</em> Huỳnh Hương</h1>
+            <p class="cover-date">12 &middot; 12 &middot; 2026</p>
+        </div>
+
+        <div class="envelope" id="envelope">
+            <div class="env-back"></div>
+            <div class="env-flap"></div>
+            <div class="env-letter">
+                <img src="image/DOJ_6644_1.webp" alt="Ảnh cưới Minh Thịnh và Huỳnh Hương" decoding="async"
+                    fetchpriority="high">
+                <span class="env-letter-tag">Save the date</span>
+            </div>
+            <div class="env-pocket"></div>
+            <button id="openBtn" class="seal" type="button" aria-label="Mở thiệp cưới">
+                <svg class="seal-shape" viewBox="0 0 32 32" aria-hidden="true">
+                    <path class="seal-fill" d="M16 29C1 19 0 9 5 5c4-3 8-1 11 3 3-4 7-6 11-3 5 4 4 14-11 24Z" />
+                    <path class="seal-line"
+                        d="M16 26.4C3.6 18 2.8 9.8 6.6 6.8c3.2-2.4 6.6-.8 9.4 2.6 2.8-3.4 6.2-5 9.4-2.6 3.8 3 3 11.2-9.4 19.6Z" />
+                </svg>
+                <span class="seal-text">
+                    <span>Minh Thịnh</span>
+                    <svg class="seal-heart" aria-hidden="true">
+                        <use href="#heart" />
+                    </svg>
+                    <span>Huỳnh Hương</span>
+                </span>
+            </button>
+        </div>
+
+        <p class="cover-hint"><i class="fa-regular fa-hand-pointer"></i> Chạm vào trái tim để mở thiệp</p>
+    </div>
+
+    <!-- ============ NỘI DUNG THIỆP ============ -->
+    <main id="invitation" class="invitation" inert aria-hidden="true">
+
+        <!-- HERO -->
+        <section class="sheet hero" id="top" tabindex="-1">
+            <svg class="corner corner--tl" aria-hidden="true">
+                <use href="#sprig" />
+            </svg>
+            <svg class="corner corner--tr" aria-hidden="true">
+                <use href="#sprig" />
+            </svg>
+
+            <p class="eyebrow" data-reveal="down">The Wedding Of</p>
+            <h2 class="hero-names">
+                <span class="script" data-reveal="left">Minh Thịnh</span>
+                <span class="people-heart" data-reveal="zoom" data-delay="200" aria-hidden="true"><svg>
+                        <use href="#heart" />
+                    </svg></span>
+                <span class="script" data-reveal="right" data-delay="250">Huỳnh Hương</span>
+            </h2>
+
+            <figure class="arch-frame hero-photo" data-reveal="img">
+                <img src="image/Cong1.webp" alt="Ảnh cưới Minh Thịnh và Huỳnh Hương" decoding="async">
+            </figure>
+
+            <p class="hero-quote" data-reveal="up">“Chúng mình sắp về chung một nhà!”</p>
+
+            <div class="date-block" data-reveal="up">
+                <span class="db-month">Tháng 12</span>
+                <div class="db-row">
+                    <span class="db-side"><small>Ngày</small>Thứ Bảy</span>
+                    <span class="db-day">12</span>
+                    <span class="db-side db-time"><small>Lúc</small><time datetime="10:30">9:00</time></span>
+                </div>
+                <span class="db-year">Năm 2026</span>
+            </div>
+            <p class="lunar" data-reveal="up">(Ngày 04 tháng 11 năm Bính Ngọ)</p>
+        </section>
+
+        <!-- LỜI MỞ ĐẦU -->
+        <section class="sheet story">
+            <div class="sec-head">
+                <p class="eyebrow" data-reveal="up">Our Story</p>
+                <h2 class="sec-title" data-reveal="up">Một hành trình mới<br>đang bắt đầu</h2>
+                <svg class="divider" data-reveal="zoom" aria-hidden="true">
+                    <use href="#branch" />
+                </svg>
+            </div>
+            <p class="lead" data-reveal="up">“Hôn nhân là chuyện cả đời, yêu người vừa ý, cưới người mình thương...”</p>
+            <div class="story-photos">
+                <figure class="polaroid polaroid--l" data-reveal="left"><img src="image/DOJ_6641_1.webp"
+                        alt="Khoảnh khắc của dâu rể" loading="lazy"></figure>
+                <figure class="polaroid polaroid--r" data-reveal="right" data-delay="150"><img
+                        src="image/DOJ_6479_1.webp" alt="Khoảnh khắc của dâu rể" loading="lazy"></figure>
+            </div>
+        </section>
+
+        <section class="sheet couple">
+            <div class="sec-head">
+                <p class="eyebrow" data-reveal="up">Thông tin lễ cưới</p>
+                <h2 class="sec-title" data-reveal="up">Trân trọng báo tin</h2>
+                <svg class="divider" data-reveal="zoom" aria-hidden="true">
+                    <use href="#branch" />
+                </svg>
+            </div>
+
+            <div class="families">
+                <div class="family" data-reveal="left">
+                    <p class="family-label">Nhà Trai</p>
+                    <p>Ông <strong>Võ Văn Đông</strong></p>
+                    <p>Bà <strong>Nguyễn Thị Trang</strong></p>
+                    <p class="family-addr">Khóm 25, Phường Giá Rai, Tỉnh Cà Mau</p>
+                </div>
+                <span class="families-line" aria-hidden="true"></span>
+                <div class="family" data-reveal="right">
+                    <p class="family-label">Nhà Gái</p>
+                    <p>Ông <strong>Nguyễn Đàm</strong></p>
+                    <p>Bà <strong>Phan Thị Diệp</strong></p>
+                    <p class="family-addr">Thôn Cát Thành, Xã Cát Tiến, Tỉnh Gia Lai</p>
+                </div>
+            </div>
+
+            <p class="announce" data-reveal="up">Trân trọng báo tin lễ vu quy của con chúng tôi</p>
+
+            <div class="people">
+                <button type="button" class="person" data-lightbox="image/DOJ_5786_1.webp" data-reveal="left">
+                    <span class="arch-frame person-photo"><img src="image/DOJ_5786_1.webp" alt="Chú rể Minh Thịnh"
+                            loading="lazy"></span>
+                    <span class="person-role">Chú rể</span>
+                    <span class="person-name script">Minh Thịnh</span>
+                </button>
+                <span class="people-heart" data-reveal="zoom" data-delay="200" aria-hidden="true"><svg>
+                        <use href="#heart" />
+                    </svg></span>
+                <button type="button" class="person" data-lightbox="image/DOJ_5795_1.webp" data-reveal="right">
+                    <span class="arch-frame person-photo"><img src="image/DOJ_5795_1.webp" alt="Cô dâu Huỳnh Hương"
+                            loading="lazy"></span>
+                    <span class="person-role">Cô dâu</span>
+                    <span class="person-name script">Huỳnh Hương</span>
+                </button>
+            </div>
+
+            <div class="ceremony" data-reveal="up">
+                <p class="ceremony-title">Lễ vu quy được cử hành tại tư gia</p>
+                <p class="ceremony-time">Thứ Bảy <span>|</span> 12.12.2026</p>
+                <p class="lunar">(Ngày 04 tháng 11 năm Bính Ngọ)</p>
+            </div>
+        </section>
+
+        <figure class="banner" data-reveal="img">
+            <img src="image/Cong2.webp" alt="Ảnh cưới Minh Thịnh và Huỳnh Hương" loading="lazy">
+            <figcaption><span class="script">Forever &amp; Always</span></figcaption>
+        </figure>
+
+        <!-- TIỆC CƯỚI & LỊCH -->
+        <section class="sheet party">
+            <div class="sec-head">
+                <p class="eyebrow" data-reveal="up">Thông tin tiệc cưới</p>
+                <h2 class="sec-title" data-reveal="up">Tiệc cưới diễn ra vào lúc</h2>
+                <svg class="divider" data-reveal="zoom" aria-hidden="true">
+                    <use href="#branch" />
+                </svg>
+            </div>
+
+            <div class="times" data-reveal="up">
+                <div><span>Đón khách</span><strong>10:30</strong></div>
+                <i aria-hidden="true"></i>
+                <div><span>Khai tiệc</span><strong>11:00</strong></div>
+            </div>
+            <p class="ceremony-time" data-reveal="up">Thứ Bảy <span>|</span> 12.12.2026</p>
+            <p class="lunar" data-reveal="up">(Ngày 04 tháng 11 năm Bính Ngọ)</p>
+
+            <div class="calendar" data-reveal="zoom">
+                <p class="cal-title script">Tháng 12 · 2026</p>
+                <div class="cal-grid cal-week" aria-hidden="true">
+                    <span>T2</span><span>T3</span><span>T4</span><span>T5</span><span>T6</span><span>T7</span><span>CN</span>
+                </div>
+                <div class="cal-grid" id="calendarDays" role="list" aria-label="Lịch tháng 12 năm 2026"></div>
+            </div>
+
+            <div class="countdown" id="countdown" data-reveal="up" aria-label="Đếm ngược đến ngày cưới">
+                <div><strong data-cd="d">00</strong><span>Ngày</span></div>
+                <div><strong data-cd="h">00</strong><span>Giờ</span></div>
+                <div><strong data-cd="m">00</strong><span>Phút</span></div>
+                <div><strong data-cd="s">00</strong><span>Giây</span></div>
+            </div>
+        </section>
+
+        <!-- ĐỊA ĐIỂM -->
+        <section class="sheet location">
+            <div class="sec-head">
+                <p class="eyebrow" data-reveal="up">Địa điểm tổ chức</p>
+                <h2 class="sec-title" data-reveal="up">Nhà hàng tiệc cưới<br>Phương Loan</h2>
+                <svg class="divider" data-reveal="zoom" aria-hidden="true">
+                    <use href="#branch" />
+                </svg>
+            </div>
+            <p class="address" data-reveal="up"><i class="fa-solid fa-location-dot"></i> Thôn Thắng Kiên, xã Đề Gi, tỉnh
+                Gia Lai</p>
+            <div class="map" data-reveal="zoom">
+                <iframe title="Bản đồ nhà hàng tiệc cưới Phương Loan"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3886.726888463991!2d109.1857867!3d14.1017949!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x316f491e66387e9d%3A0xc69c0ad102718b64!2zTmjDoCBow6BuZyB0aeG7h2MgY8aw4bubaSBQaMawxqFuZyBMb2FuIDIsIDQ1MlErVjhILCDEkFQ2NDAs An Nhơn, Hoài Nhơn, Gia Lai, Việt Nam!5e0!3m2!1svi!2svn!4v1710000000000!5m2!1svi!2svn"
+                    allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+            <a class="btn" data-reveal="up" target="_blank" rel="noopener"
+                href="https://www.google.com/maps/place/Nh%C3%A0+h%C3%A0ng+ti%E1%BB%87c+c%C6%B0%E1%BB%9Bi+Ph%C6%B0%C6%A1ng+Loan+2/@14.1017953,109.1844103,17z/data=!3m1!4b1!4m6!3m5!1s0x316f491e66387e9d:0xc69c0ad102718b64!8m2!3d14.1017949!4d109.1883617!16s%2Fg%2F11sk857y5d">
+                <i class="fa-solid fa-diamond-turn-right"></i> Xem chỉ đường
+            </a>
+        </section>
+
+        <!-- ALBUM -->
+        <section class="sheet album">
+            <div class="sec-head">
+                <p class="eyebrow" data-reveal="up">Album ảnh cưới</p>
+                <h2 class="sec-title" data-reveal="up">Những khoảnh khắc<br>của chúng mình</h2>
+                <svg class="divider" data-reveal="zoom" aria-hidden="true">
+                    <use href="#branch" />
+                </svg>
+            </div>
+            <div class="carousel" id="carousel" data-reveal="zoom">
+                <button type="button" class="carousel-btn carousel-prev" aria-label="Ảnh trước"><i
+                        class="fa-solid fa-chevron-left"></i></button>
+                <div class="carousel-track" id="carouselTrack"></div>
+                <button type="button" class="carousel-btn carousel-next" aria-label="Ảnh tiếp theo"><i
+                        class="fa-solid fa-chevron-right"></i></button>
+            </div>
+            <div class="carousel-dots" id="carouselDots"></div>
+            <p class="hint">Vuốt để xem thêm · Chạm vào ảnh để xem lớn</p>
+        </section>
+
+        <!-- SỔ LƯU BÚT -->
+        <section class="sheet guestbook">
+            <div class="sec-head">
+                <p class="eyebrow" data-reveal="up">Sổ lưu bút</p>
+                <h2 class="sec-title" data-reveal="up">Gửi lời chúc</h2>
+                <svg class="divider" data-reveal="zoom" aria-hidden="true">
+                    <use href="#branch" />
+                </svg>
+            </div>
+            <form id="wishForm" class="form" data-reveal="up" novalidate>
+                <label class="field">
+                    <span class="sr-only">Họ và tên</span>
+                    <input id="guestName" type="text" maxlength="100" autocomplete="name" placeholder="Tên của bạn *"
+                        required>
+                </label>
+                <label class="field">
+                    <span class="sr-only">Lời chúc</span>
+                    <textarea id="guestWish" maxlength="2000" rows="3" placeholder="Lời chúc dành cho dâu rể *"
+                        required></textarea>
+                </label>
+                <button type="submit" class="btn btn-block"><i class="fa-regular fa-paper-plane"></i> Gửi lời
+                    chúc</button>
+            </form>
+            <div class="wishes" id="messagesList" aria-live="polite">
+                <p class="wishes-empty">Đang tải lời chúc...</p>
+            </div>
+        </section>
+
+        <!-- MỪNG CƯỚI -->
+        <section class="sheet gift">
+            <div class="sec-head">
+                <p class="eyebrow" data-reveal="up">Mừng cưới</p>
+                <h2 class="sec-title" data-reveal="up">Mừng cưới cô dâu - chú rể</h2>
+                <svg class="divider" data-reveal="zoom" aria-hidden="true">
+                    <use href="#branch" />
+                </svg>
+            </div>
+            <p class="lead small" data-reveal="up">Cảm ơn tình cảm của bạn dành cho chúng mình. Nếu không thể đến chung
+                vui, bạn có thể gửi lời chúc qua hộp mừng cưới.</p>
+            <button type="button" class="gift-box" data-open-gift data-reveal="zoom" aria-label="Mở hộp mừng cưới">
+                <span class="gift-icon"><i class="fa-solid fa-gift"></i></span>
+                <span>Mở hộp mừng cưới</span>
+            </button>
+        </section>
+
+        <!-- LỜI CẢM ƠN -->
+        <section class="thanks">
+            <figure class="thanks-photo" data-reveal="img">
+                <img src="image/DOJ_7215_1.jpg" alt="Minh Thịnh và Huỳnh Hương" loading="lazy">
+            </figure>
+            <div class="thanks-copy">
+                <p class="script thanks-title" data-reveal="up">Thank you!</p>
+                <p data-reveal="up">Sự hiện diện của quý khách là niềm vinh hạnh lớn nhất của gia đình chúng tôi.</p>
+                <p class="thanks-names" data-reveal="up">Minh Thịnh <em>&amp;</em> Huỳnh Hương</p>
+            </div>
+        </section>
+
+        <footer class="footer">Copyright ©2026 of Võ Minh Thịnh</footer>
+    </main>
+
+    <button type="button" id="giftFab" class="fab fab-gift" data-open-gift aria-label="Mừng cưới" hidden>
+        <i class="fa-solid fa-gift"></i>
+    </button>
+
+    <!-- ============ HỘP MỪNG CƯỚI ============ -->
+    <div id="giftModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="giftTitle" aria-hidden="true">
+        <div class="modal-card">
+            <button type="button" class="modal-close" data-close aria-label="Đóng"><i
+                    class="fa-solid fa-xmark"></i></button>
+            <svg class="divider" aria-hidden="true">
+                <use href="#branch" />
+            </svg>
+            <h3 id="giftTitle" class="sec-title">Mừng cưới dâu rể</h3>
+            <div class="qr-grid">
+                <div class="qr-card">
+                    <p class="qr-label">Mừng cưới cô dâu</p>
+                    <img src="img/qr_codau.jpg" alt="Mã QR mừng cưới cô dâu" loading="lazy">
+                    <p class="qr-bank">Vietcombank</p>
+                    <button type="button" class="qr-number" data-copy="9393129489">9393129489 <i
+                            class="fa-regular fa-copy"></i></button>
+                    <p class="qr-name">NGUYỄN THỊ HUỲNH HƯƠNG</p>
+                </div>
+                <div class="qr-card">
+                    <p class="qr-label">Mừng cưới chú rể</p>
+                    <img src="img/qr_chure.jpg" alt="Mã QR mừng cưới chú rể" loading="lazy">
+                    <p class="qr-bank">Vietcombank</p>
+                    <button type="button" class="qr-number" data-copy="1029009282">1029009282 <i
+                            class="fa-regular fa-copy"></i></button>
+                    <p class="qr-name">VÕ MINH THỊNH</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ LIGHTBOX ============ -->
+    <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Ảnh cưới phóng lớn"
+        aria-hidden="true">
+        <button type="button" class="lb-btn lb-close" data-close aria-label="Đóng ảnh"><i
+                class="fa-solid fa-xmark"></i></button>
+        <button type="button" class="lb-btn lb-prev" aria-label="Ảnh trước"><i
+                class="fa-solid fa-chevron-left"></i></button>
+        <img id="lightboxImg" src="" alt="Ảnh cưới phóng lớn">
+        <button type="button" class="lb-btn lb-next" aria-label="Ảnh tiếp theo"><i
+                class="fa-solid fa-chevron-right"></i></button>
+        <p class="lb-count" id="lightboxCount"></p>
+    </div>
+
+    <div class="petals" id="petals" aria-hidden="true"></div>
+    <div id="toast" role="status" aria-live="polite"></div>
+</body>
+
+</html>
